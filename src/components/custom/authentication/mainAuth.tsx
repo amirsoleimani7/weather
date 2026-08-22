@@ -34,6 +34,7 @@ export default function MainAuth() {
   const dispatch = useAppDispatch();
 
   useEffect(() => {
+    
     function clickOutside(event: MouseEvent) {
       if (
         authDiv.current &&
@@ -43,9 +44,7 @@ export default function MainAuth() {
         dispatch(hideAll());
       }
     }
-
     document.addEventListener("mousedown", clickOutside);
-
     return () => {
       document.removeEventListener("mousedown", clickOutside);
     };
