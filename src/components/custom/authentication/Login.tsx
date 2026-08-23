@@ -4,6 +4,8 @@ import { MdClose } from "react-icons/md";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import * as EmailValidator from "email-validator";
 import { useRef, useState } from "react";
+import { redirect } from 'next/navigation';
+
 import {
   hideAll,
   showForgot,
@@ -84,7 +86,13 @@ export default function Login() {
         >
           <span className="text-sm text-black font-geist">Login</span>
         </button>
-        <button className=" h-10 bg-main-bg-2 border-none outline outline-gray-800 px-2 py-1 rounded-lg duration-200 ease-out cursor-pointer  hover:inset-shadow-md hover:bg-main-bg-1 hover:outline-gray-700 active:scale-[.98]">
+        <button
+          className=" h-10 bg-main-bg-2 border-none outline outline-gray-800 px-2 py-1 rounded-lg duration-200 ease-out cursor-pointer  hover:inset-shadow-md hover:bg-main-bg-1 hover:outline-gray-700 active:scale-[.98]"
+          onClick={() => {
+            dispatch(hideAll());  
+            redirect("admin");
+          }}
+        >
           <span className="text-sm text-white font-geist">
             Login with Google
           </span>
