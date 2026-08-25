@@ -3,15 +3,16 @@ import { hideAll, showLogin } from "@/lib/features/LoginForm/LoginShowSlice";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { useRef } from "react";
+import { toast } from "@/components/ui/toast";
 
-export default function SignIn() {
+export default function SignUp() {
   const SignUpSec = useAppSelector((state) => state.show.SignUpSec);
 
   const dispatch = useAppDispatch();
 
   const handleSignUp = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-
+    
     const signUpForm = event.target;
     const signUpFormData = new FormData(signUpForm);
 
@@ -23,15 +24,21 @@ export default function SignIn() {
     const userConfirmation: string =
       signUpFormData.get("confirm-input")?.toString() || "";
 
-    // console.log(userName.current?.value);
-    // console.log(userEmail.current?.value);
-    // console.log(userPassword.current?.value);
-    // console.log(userPasswordConfirmation.current?.value);
+    if (userPassword !== userConfirmation) {
+      toast.add({
+        title: "the passwords must be the",
+      });
+    }
   };
 
   return (
     <form
       onSubmit={handleSignUp}
+      onKeyDown={(e) => {
+        if (e.key === "Enter"){
+          e.preventDefault();
+        }
+      }}
       className={`flex flex-col gap-5 mt-5 max-sm:mt-0`}
     >
       <div className="w-full flex justify-end">
