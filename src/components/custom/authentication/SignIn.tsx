@@ -2,15 +2,38 @@ import { MdClose } from "react-icons/md";
 import { hideAll, showLogin } from "@/lib/features/LoginForm/LoginShowSlice";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
+import { useRef } from "react";
 
 export default function SignIn() {
   const SignUpSec = useAppSelector((state) => state.show.SignUpSec);
 
   const dispatch = useAppDispatch();
 
+  const handleSignUp = (event: React.SubmitEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const signUpForm = event.target;
+    const signUpFormData = new FormData(signUpForm);
+
+    const userName: string = signUpFormData.get("name-input")?.toString() || "";
+    const userEmail: string =
+      signUpFormData.get("user-input")?.toString() || "";
+    const userPassword: string =
+      signUpFormData.get("password-input")?.toString() || "";
+    const userConfirmation: string =
+      signUpFormData.get("confirm-input")?.toString() || "";
+
+    // console.log(userName.current?.value);
+    // console.log(userEmail.current?.value);
+    // console.log(userPassword.current?.value);
+    // console.log(userPasswordConfirmation.current?.value);
+  };
 
   return (
-    <div className={`flex flex-col gap-5 mt-5 max-sm:mt-0`}>
+    <form
+      onSubmit={handleSignUp}
+      className={`flex flex-col gap-5 mt-5 max-sm:mt-0`}
+    >
       <div className="w-full flex justify-end">
         <button
           className="border rounded-full p-1.5 bg-main-hover duration-200 ease-in-out transition-all hover:bg-main-bg-1 cursor-pointer"
@@ -29,10 +52,16 @@ export default function SignIn() {
 
       <div className="font-geist flex flex-col gap-1">
         <label htmlFor="name-input" className="text-sm font-bold">
-          Full Name
+          Full Name{" "}
+          <span className="text-xs text-main-secondary">
+            (this will be used for your link)
+          </span>
         </label>
         <input
+          required
+          maxLength={20}
           type="text"
+          name="name-input"
           id="name-input"
           placeholder="John Doe"
           className="border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-500 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none "
@@ -45,8 +74,10 @@ export default function SignIn() {
             Email
           </label>
           <input
+            required
             type="email"
             id="email-input"
+            name="email-input"
             placeholder="m@example.com"
             className="border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-500 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none "
           />
@@ -63,6 +94,8 @@ export default function SignIn() {
             Password
           </label>
           <input
+            required
+            name="passowrd-input"
             type="password"
             id="password-input"
             className="border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-200 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none "
@@ -79,6 +112,8 @@ export default function SignIn() {
             Confirm Password
           </label>
           <input
+            required
+            name="confirm-input"
             type="password"
             id="confirm-input"
             className="border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-200 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none "
@@ -92,7 +127,7 @@ export default function SignIn() {
       <div className="flex flex-col gap-2">
         <button
           className="h-10 bg-white px-2 py-1 rounded-lg duration-200 ease-out cursor-pointer  hover:inset-shadow-md hover:bg-gray-200 active:scale-[.98] mb-1"
-          //   onClick={handleLogin}
+          type="submit"
         >
           <span className="text-sm text-black font-geist">Create Acount</span>
         </button>
@@ -103,14 +138,16 @@ export default function SignIn() {
         </button>
         <p className="font-geist text-center text-sm text-main-secondary">
           Already have an account?{" "}
-          <span className="underline text-main-secondary duration-200 ease-in-out transition-all hover:text-white cursor-pointer"
-          onClick={() => {
-            dispatch(showLogin());
-          }}>
+          <span
+            className="underline text-main-secondary duration-200 ease-in-out transition-all hover:text-white cursor-pointer"
+            onClick={() => {
+              dispatch(showLogin());
+            }}
+          >
             Sign In
           </span>
         </p>
       </div>
-    </div>
+    </form>
   );
 }
