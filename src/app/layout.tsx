@@ -36,8 +36,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <StoreProvider>
         <body className={`body w-full h-screen flex flex-col`}>
           <Navigation />
-          <Toaster />
+          <div id="toast">
+            <Toaster />
+          </div>
+
           <MainAuth />
+
           {children}
           <Footer />
         </body>

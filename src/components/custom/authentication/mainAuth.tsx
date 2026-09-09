@@ -15,7 +15,7 @@ import {
 } from "@/lib/features/LoginForm/LoginShowSlice";
 import { Children, useEffect, useRef, useState } from "react";
 import Login from "./Login";
-import SignIn from "./SignIn";
+import SignIn from "./SignUp";
 import Forgot from "./Forgot";
 import { showSide } from "@/lib/features/Sidebar/SidebarSlice";
 
@@ -35,10 +35,15 @@ export default function MainAuth() {
 
   useEffect(() => {
     function clickOutside(event: MouseEvent) {
+      const target = event.target as HTMLElement;
+      
+      // console.log(target.closest('[data-toast]'));
+      // console.log(target.dataset["data"]);
       if (
         authDiv.current &&
         !authDiv.current.contains(event.target as Node) &&
-        ShowAuth
+        ShowAuth 
+        // !isToast
       ) {
         dispatch(hideAll());
       }
@@ -72,7 +77,7 @@ export default function MainAuth() {
               ease: "easeInOut",
             }}
             onDragEnd={() => {
-              console.log(y.get());
+              // console.log(y.get());
               if (y.get() > 120) {
                 dispatch(hideAll());
               }
@@ -94,7 +99,7 @@ export default function MainAuth() {
           >
             <div className="hidden max-sm:flex  justify-center ">
               <button
-                className="cursor-grab active:cursor-grabbing touch-none  w-1/5 h-2  mx-auto rounded-xl mt-2 hover:w-1/4 duration-200 ease-in-out transition-all  bg-main-bg-1 hover:bg-main-secondary hover:scale-110"
+                className="cursor-grab active:cursor-grabbing touch-none  w-1/7 h-2  mx-auto rounded-xl mt-2 hover:w-1/6 duration-200 ease-in-out transition-all  bg-main-bg-1 hover:bg-main-secondary hover:scale-110"
                 onPointerDown={(e) => {
                   controls.start(e);
                 }}

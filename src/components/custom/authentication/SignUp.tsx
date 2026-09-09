@@ -2,7 +2,6 @@ import { MdClose } from "react-icons/md";
 import { hideAll, showLogin } from "@/lib/features/LoginForm/LoginShowSlice";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
-import { useRef } from "react";
 import { toast } from "@/components/ui/toast";
 
 export default function SignUp() {
@@ -12,10 +11,9 @@ export default function SignUp() {
 
   const handleSignUp = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    
+
     const signUpForm = event.target;
     const signUpFormData = new FormData(signUpForm);
-
     const userName: string = signUpFormData.get("name-input")?.toString() || "";
     const userEmail: string =
       signUpFormData.get("user-input")?.toString() || "";
@@ -26,7 +24,11 @@ export default function SignUp() {
 
     if (userPassword !== userConfirmation) {
       toast.add({
-        title: "the passwords must be the",
+        
+        title: "the passwords must be the same",
+        id: "myToaster",
+        type: "error",
+        data : "something"
       });
     }
   };
@@ -35,7 +37,7 @@ export default function SignUp() {
     <form
       onSubmit={handleSignUp}
       onKeyDown={(e) => {
-        if (e.key === "Enter"){
+        if (e.key === "Enter") {
           e.preventDefault();
         }
       }}
