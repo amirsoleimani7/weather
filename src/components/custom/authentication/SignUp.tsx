@@ -1,14 +1,23 @@
+"use client";
 import { MdClose } from "react-icons/md";
 import { hideAll, showLogin } from "@/lib/features/LoginForm/LoginShowSlice";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { toast } from "@/components/ui/toast";
+import React, { useState } from "react";
 
 export default function SignUp() {
   const SignUpSec = useAppSelector((state) => state.show.SignUpSec);
-
   const dispatch = useAppDispatch();
 
+  const [userNameTaken, setUserUserNameTaken] = useState<boolean>(false);
+  const handleUserNameTaken = (event: React.ChangeEvent<HTMLInputElement>) => {
+    
+    // we need to call the api to see if the userName is available or not ...
+    const currentUserName = event.currentTarget.value;    
+
+  };
+  
   const handleSignUp = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -22,15 +31,15 @@ export default function SignUp() {
     const userConfirmation: string =
       signUpFormData.get("confirm-input")?.toString() || "";
 
-    if (userPassword !== userConfirmation) {
-      toast.add({
-        
-        title: "the passwords must be the same",
-        id: "myToaster",
-        type: "error",
-        data : "something"
-      });
-    }
+    // if (userPassword !== userConfirmation) {
+    //   toast.add({>
+
+    //     title: "the passwords must be the same",
+    //     id: "myToaster",
+    //     type: "error",
+    //     data : "something"
+    //   });
+    // }
   };
 
   return (
@@ -54,26 +63,27 @@ export default function SignUp() {
         </button>
       </div>
 
-      <h1 className="font-geist  font-bold text-lg">Create an account</h1>
-      <p className="font-geist  text-sm text-main-secondary">
+      <h1 className="font-geist font-bold text-lg">Create an account</h1>
+      <p className="font-geist text-sm text-main-secondary">
         Enter your information below to create your account
       </p>
 
       <div className="font-geist flex flex-col gap-1">
         <label htmlFor="name-input" className="text-sm font-bold">
-          Full Name{" "}
+          Name{" "}
           <span className="text-xs text-main-secondary">
             (this will be used for your link)
           </span>
         </label>
         <input
           required
+          onChange={handleUserNameTaken}
           maxLength={20}
           type="text"
           name="name-input"
           id="name-input"
           placeholder="John Doe"
-          className="border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-500 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none "
+          className={`border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-500 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none ${userNameTaken ? "focus:outline-red-300" : ""}`}
         />
       </div>
 

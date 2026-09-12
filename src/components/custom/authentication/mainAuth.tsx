@@ -57,7 +57,7 @@ export default function MainAuth() {
   return (
     <AnimatePresence>
       {ShowAuth && (
-        <div className="fixed inset-0 w-full h-full backdrop-blur-sm flex items-center justify-center z-20 ">
+        <div className="fixed inset-0 w-full h-full backdrop-blur-sm flex items-center justify-center z-20 select-none">
           <motion.div
             style={{
               transition: "height 0.1s ease",
@@ -66,7 +66,7 @@ export default function MainAuth() {
             onKeyDown={(e) => {
               if (e.key === "Escape") {
                 dispatch(hideAll());
-              }
+              } 
             }}
             initial={{ opacity: 0, filter: "blur(2px)", y: 10 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
