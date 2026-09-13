@@ -5,8 +5,9 @@ import { hideAll, showLogin } from "@/lib/features/LoginForm/LoginShowSlice";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { toast } from "@/components/ui/toast";
 import React, { useState } from "react";
-
 import { isUserNameTaken } from "./api/users";
+
+import * as EmailValidator from "email-validator";
 
 export default function SignUp() {
   const SignUpSec = useAppSelector((state) => state.show.SignUpSec);
@@ -35,6 +36,9 @@ export default function SignUp() {
       signUpFormData.get("password-input")?.toString() || "";
     const userConfirmation: string =
       signUpFormData.get("confirm-input")?.toString() || "";
+
+    const isEmailValid = EmailValidator.validate(userEmail);
+    isEmailValid ? setValidEmail(true) : setValidEmail(false);
 
     // if (userPassword !== userConfirmation) {
     //   toast.add({>
@@ -105,12 +109,20 @@ export default function SignUp() {
           <input
             required
             type="email"
+            onChange={() => {
+              setValidEmail(true);
+            }}
             id="email-input"
             name="email-input"
             placeholder="m@example.com"
             className="border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-500 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none "
           />
         </div>
+        {!validEmail && (
+          <span className="text-red-500 font-bold text-sm">
+            Email is not valid
+          </span>
+        )}
         <p className="text-sm text-main-secondary">
           We'll use this to contact you. We will not share your email with
           anyone else.
