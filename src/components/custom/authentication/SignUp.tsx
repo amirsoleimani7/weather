@@ -6,18 +6,23 @@ import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 import { toast } from "@/components/ui/toast";
 import React, { useState } from "react";
 
+import { isUserNameTaken } from "./api/users";
+
 export default function SignUp() {
   const SignUpSec = useAppSelector((state) => state.show.SignUpSec);
   const dispatch = useAppDispatch();
 
   const [userNameTaken, setUserUserNameTaken] = useState<boolean>(false);
   const handleUserNameTaken = (event: React.ChangeEvent<HTMLInputElement>) => {
-    
     // we need to call the api to see if the userName is available or not ...
-    const currentUserName = event.currentTarget.value;    
+    const currentUserName = event.currentTarget.value;
 
+    isUserNameTaken(currentUserName)
+      ? setUserUserNameTaken(true)
+      : setUserUserNameTaken(false);
   };
-  
+
+
   const handleSignUp = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -83,8 +88,9 @@ export default function SignUp() {
           name="name-input"
           id="name-input"
           placeholder="John Doe"
-          className={`border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-500 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none ${userNameTaken ? "focus:outline-red-300" : ""}`}
+          className={`border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-500 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none`}
         />
+        {userNameTaken && <span className="text-red-500 font-bold">error</span>}
       </div>
 
       <div className="flex flex-col gap-1">
