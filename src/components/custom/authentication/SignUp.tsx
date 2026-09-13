@@ -13,16 +13,16 @@ export default function SignUp() {
   const dispatch = useAppDispatch();
 
   const [userNameTaken, setUserUserNameTaken] = useState<boolean>(false);
+
   const handleUserNameTaken = (event: React.ChangeEvent<HTMLInputElement>) => {
     // we need to call the api to see if the userName is available or not ...
     const currentUserName = event.currentTarget.value;
-
     isUserNameTaken(currentUserName)
       ? setUserUserNameTaken(true)
       : setUserUserNameTaken(false);
   };
 
-
+  const [validEmail, setValidEmail] = useState<boolean>(true);
   const handleSignUp = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -90,7 +90,11 @@ export default function SignUp() {
           placeholder="John Doe"
           className={`border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-500 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none`}
         />
-        {userNameTaken && <span className="text-red-500 font-bold">error</span>}
+        {userNameTaken && (
+          <span className="text-red-500 font-bold text-sm">
+            Name taken, try something else !
+          </span>
+        )}
       </div>
 
       <div className="flex flex-col gap-1">

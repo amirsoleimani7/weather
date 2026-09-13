@@ -1,5 +1,3 @@
-
-
 export function isUserNameTaken(userName: string): boolean {
   // check with api
 
