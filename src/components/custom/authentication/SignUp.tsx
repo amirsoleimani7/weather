@@ -62,15 +62,15 @@ export default function SignUp() {
       passwordValidation(userPassword, userConfirmation, 8).isLenght &&
       passwordValidation(userPassword, userConfirmation, 8).isConfirm
     ) {
-      
       toast.add({
         title: "Signup completed",
         type: "success",
-        description: "Sunday, December 3 at 9:00 AM",
+        description: "you will be redirected to your dashboard shorty ;)",
+        timeout: 5000,
       });
     }
   };
-
+    
   return (
     <form
       onSubmit={handleSignUp}
