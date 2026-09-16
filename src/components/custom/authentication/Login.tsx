@@ -24,10 +24,6 @@ export default function Login() {
       `email is : ", ${emailRef.current?.value} => ${EmailValidator.validate(emailRef.current?.value || "")}`,
     );
 
-    // toast.add({
-    //   title: "Event created",
-    //   description: "Sunday, December 3 at 9:00 AM",
-    // });
   };
 
   return (

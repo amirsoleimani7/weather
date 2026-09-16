@@ -3,12 +3,12 @@ import { MdClose } from "react-icons/md";
 import { hideAll, showLogin } from "@/lib/features/LoginForm/LoginShowSlice";
 
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
+
 import { toast } from "@/components/ui/toast";
 import React, { useState } from "react";
 import { isUserNameTaken } from "./api/users";
 
 import * as EmailValidator from "email-validator";
-import { selectedValueIncludes } from "@base-ui/react/internals/itemEquality";
 
 import {
   passwordValidation,
@@ -30,7 +30,11 @@ export default function SignUp() {
   };
 
   const [validEmail, setValidEmail] = useState<boolean>(true);
-  const [validPassword, setValidPassword] = useState<passwordStatus>();
+  const [validPassword, setValidPassword] = useState<passwordStatus>({
+    password: "",
+    isLenght: true,
+    isConfirm: true,
+  });
 
   const handleSignUp = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -50,7 +54,21 @@ export default function SignUp() {
     console.log(EmailValidator.validate(userEmail));
     isEmailValid ? setValidEmail(true) : setValidEmail(false);
 
-    passwordValidation(userPassword, userConfirmation, 8);
+    setValidPassword(passwordValidation(userPassword, userConfirmation, 8));
+
+    if (
+      !userNameTaken &&
+      isEmailValid &&
+      passwordValidation(userPassword, userConfirmation, 8).isLenght &&
+      passwordValidation(userPassword, userConfirmation, 8).isConfirm
+    ) {
+      
+      toast.add({
+        title: "Signup completed",
+        type: "success",
+        description: "Sunday, December 3 at 9:00 AM",
+      });
+    }
   };
 
   return (
@@ -109,6 +127,7 @@ export default function SignUp() {
             required
             type="email"
             onChange={() => {
+              // clear error
               if (!validEmail) {
                 setValidEmail(true);
               }
@@ -137,11 +156,30 @@ export default function SignUp() {
           <input
             required
             name="password-input"
+            onChange={() => {
+              // clear error
+              setValidPassword({
+                password: "",
+                isLenght: true,
+                isConfirm: true,
+              });
+            }}
             type="password"
             id="password-input"
             className="border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-200 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none "
           />
         </div>
+        {validPassword?.isLenght ? (
+          validPassword.isConfirm ? null : (
+            <span className="text-red-500 font-bold text-sm">
+              passwords don't match
+            </span>
+          )
+        ) : (
+          <span className="text-red-500 font-bold text-sm">
+            password too short
+          </span>
+        )}
         <p className="text-sm text-main-secondary">
           Must be at least 8 characters long.
         </p>
