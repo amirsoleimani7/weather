@@ -8,6 +8,12 @@ import React, { useState } from "react";
 import { isUserNameTaken } from "./api/users";
 
 import * as EmailValidator from "email-validator";
+import { selectedValueIncludes } from "@base-ui/react/internals/itemEquality";
+
+import {
+  passwordValidation,
+  passwordStatus,
+} from "./validation/formValidation";
 
 export default function SignUp() {
   const SignUpSec = useAppSelector((state) => state.show.SignUpSec);
@@ -24,6 +30,8 @@ export default function SignUp() {
   };
 
   const [validEmail, setValidEmail] = useState<boolean>(true);
+  const [validPassword, setValidPassword] = useState<passwordStatus>();
+
   const handleSignUp = (event: React.SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -31,24 +39,18 @@ export default function SignUp() {
     const signUpFormData = new FormData(signUpForm);
     const userName: string = signUpFormData.get("name-input")?.toString() || "";
     const userEmail: string =
-      signUpFormData.get("user-input")?.toString() || "";
+      signUpFormData.get("email-input")?.toString() || "";
     const userPassword: string =
       signUpFormData.get("password-input")?.toString() || "";
     const userConfirmation: string =
       signUpFormData.get("confirm-input")?.toString() || "";
 
     const isEmailValid = EmailValidator.validate(userEmail);
+    console.log(`user email is : ${userEmail}`);
+    console.log(EmailValidator.validate(userEmail));
     isEmailValid ? setValidEmail(true) : setValidEmail(false);
 
-    // if (userPassword !== userConfirmation) {
-    //   toast.add({>
-
-    //     title: "the passwords must be the same",
-    //     id: "myToaster",
-    //     type: "error",
-    //     data : "something"
-    //   });
-    // }
+    passwordValidation(userPassword, userConfirmation, 8);
   };
 
   return (
@@ -71,12 +73,10 @@ export default function SignUp() {
           <MdClose size={20} />
         </button>
       </div>
-
       <h1 className="font-geist font-bold text-lg">Create an account</h1>
       <p className="font-geist text-sm text-main-secondary">
         Enter your information below to create your account
       </p>
-
       <div className="font-geist flex flex-col gap-1">
         <label htmlFor="name-input" className="text-sm font-bold">
           Name{" "}
@@ -100,7 +100,6 @@ export default function SignUp() {
           </span>
         )}
       </div>
-
       <div className="flex flex-col gap-1">
         <div className="font-geist flex flex-col ">
           <label htmlFor="email-input" className="text-sm font-bold">
@@ -110,7 +109,9 @@ export default function SignUp() {
             required
             type="email"
             onChange={() => {
-              setValidEmail(true);
+              if (!validEmail) {
+                setValidEmail(true);
+              }
             }}
             id="email-input"
             name="email-input"
@@ -128,7 +129,6 @@ export default function SignUp() {
           anyone else.
         </p>
       </div>
-
       <div>
         <div className="font-geist flex flex-col gap-1">
           <label htmlFor="pass-input" className="text-sm font-bold">
@@ -136,7 +136,7 @@ export default function SignUp() {
           </label>
           <input
             required
-            name="passowrd-input"
+            name="password-input"
             type="password"
             id="password-input"
             className="border rounded-lg mt-1 py-2 px-2 bg-main-bg-2 duration-200 ease-in-out transition-all focus:outline-1 focus:outline-main-secondary border-none "
@@ -146,7 +146,6 @@ export default function SignUp() {
           Must be at least 8 characters long.
         </p>
       </div>
-
       <div className="font-geist flex flex-col gap-1">
         <div className="font-geist flex flex-col">
           <label htmlFor="confirm-input" className="text-sm font-bold">
@@ -164,7 +163,6 @@ export default function SignUp() {
           Please confirm your password.
         </p>
       </div>
-
       <div className="flex flex-col gap-2">
         <button
           className="h-10 bg-white px-2 py-1 rounded-lg duration-200 ease-out cursor-pointer  hover:inset-shadow-md hover:bg-gray-200 active:scale-[.98] mb-1"
