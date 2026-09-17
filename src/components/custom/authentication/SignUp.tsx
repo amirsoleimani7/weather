@@ -5,7 +5,7 @@ import { hideAll, showLogin } from "@/lib/features/LoginForm/LoginShowSlice";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks";
 
 import { toast } from "@/components/ui/toast";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { isUserNameTaken } from "./api/users";
 
 import * as EmailValidator from "email-validator";
@@ -64,13 +64,13 @@ export default function SignUp() {
     ) {
       toast.add({
         title: "Signup completed",
-        type: "success",
+        type: "loading",
         description: "you will be redirected to your dashboard shorty ;)",
-        timeout: 5000,
+        id: "signup-toast",
       });
     }
   };
-    
+
   return (
     <form
       onSubmit={handleSignUp}
@@ -208,7 +208,10 @@ export default function SignUp() {
         >
           <span className="text-sm text-black font-geist">Create Acount</span>
         </button>
-        <button className=" h-10 bg-main-bg-2 border-none outline outline-gray-800 px-2 py-1 rounded-lg duration-200 ease-out cursor-pointer  hover:inset-shadow-md hover:bg-main-bg-1 hover:outline-gray-700 active:scale-[.98]">
+        <button
+          disabled
+          className="disabled:bg-main-bg-1 h-10 bg-main-bg-2 border-none outline outline-gray-800 px-2 py-1 rounded-lg duration-200 ease-out cursor-pointer  hover:inset-shadow-md hover:bg-main-bg-1 hover:outline-gray-700 active:scale-[.98]"
+        >
           <span className="text-sm text-white font-geist">
             SignUp with Google
           </span>

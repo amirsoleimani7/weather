@@ -42,7 +42,7 @@ export default function MainAuth() {
       if (
         authDiv.current &&
         !authDiv.current.contains(event.target as Node) &&
-        ShowAuth 
+        ShowAuth
         // !isToast
       ) {
         dispatch(hideAll());
@@ -66,7 +66,7 @@ export default function MainAuth() {
             onKeyDown={(e) => {
               if (e.key === "Escape") {
                 dispatch(hideAll());
-              } 
+              }
             }}
             initial={{ opacity: 0, filter: "blur(2px)", y: 10 }}
             animate={{ opacity: 1, filter: "blur(0px)", y: 0 }}
